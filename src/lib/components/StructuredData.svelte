@@ -30,13 +30,6 @@
         alternateName: "Gutmensch Palatina Human Compliance GmbH",
         url: "https://www.gp-hc.de",
         email: "info@gp-hc.de",
-        address: {
-            "@type": "PostalAddress",
-            streetAddress: "Im Altenschemel 52",
-            postalCode: "67435",
-            addressLocality: "Neustadt an der Weinstraße",
-            addressCountry: "DE",
-        },
     };
 
     const graph = {
