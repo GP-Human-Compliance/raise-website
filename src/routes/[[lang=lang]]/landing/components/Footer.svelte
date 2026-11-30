@@ -1,6 +1,6 @@
 <script lang="ts">
     import CustomDialog from "$lib/components/CustomDialog.svelte";
-    import { getLocale, localizedHref } from "$lib/locale";
+    import { localizedHref } from "$lib/locale";
     import { getBetaAgreement, getFooterData, getImprint, getLegal, getPrivacyPolicy } from "$lib/strapiClient";
 
     let legalOpen: boolean = $state(false);
@@ -18,9 +18,10 @@
         open();
     }
 
-    // Visible publisher line: plain text that every crawler and AI reader keeps
-    // (unlike JSON-LD, which many text extractors drop).
-    const publisher = getLocale() === "en" ? "raise is a product of" : "raise ist ein Produkt der";
+    // Copyright line: also names the publisher in plain text, which every
+    // crawler and AI reader keeps (unlike JSON-LD). Year is fixed at build
+    // time, so prerendered HTML and hydration agree.
+    const year = __BUILD_YEAR__;
 
     function scrollToTop() {
         window.scrollTo({
@@ -93,9 +94,9 @@
                     class="hover:underline hover:text-[#4FCAA7] transition-colors">{imprintLinkText}</a>
             </div>
         </div>
-        <p class="mt-12 text-xs sm:text-sm font-thin text-white/60">
-            {publisher}
-            <a href="https://www.gp-hc.de" class="hover:underline hover:text-[#4FCAA7] transition-colors">GP Human Compliance GmbH</a>.
+        <p class="mt-12 border-t border-white/10 pt-6 text-xs sm:text-sm font-thin text-white/50">
+            © {year}
+            <a href="https://www.gp-hc.de" class="hover:underline hover:text-[#4FCAA7] transition-colors">GP Human Compliance GmbH</a>
         </p>
     </div>
 </div>
