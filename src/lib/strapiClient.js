@@ -1,17 +1,20 @@
 // Static replacement for the original Strapi-axios client.
 //
 // Reads pre-snapshotted JSON from src/lib/content/ (committed in the repo,
-// produced by `pnpm refresh-content` -> scripts/snapshot-strapi.mjs). All
-// function signatures and return shapes mirror the original network client,
-// so call sites in components stay unchanged.
+// produced by `npm run refresh-content` -> scripts/snapshot-strapi.mjs).
+//
+// All getters are synchronous on purpose: the site is prerendered, and
+// SvelteKit renders components synchronously at build time. Content assigned
+// in a `.then()` callback would arrive after the HTML is written, leaving the
+// prerendered page (what crawlers see) empty.
 //
 // Media URLs in the snapshotted JSON have already been rewritten to
 // `/strapi-media/...` (served from `static/`), so `getStrapiBaseUrl()` now
-// returns an empty string — `getStrapiBaseUrl() + entry.url` still resolves
-// correctly to a local path.
+// returns the base path — `getStrapiBaseUrl() + entry.url` resolves to a
+// local path.
 
 import { base } from "$app/paths";
-import LocalStorageUtil from "./localStorageUtil";
+import { getLocale } from "./locale";
 
 const modules = import.meta.glob("./content/*.json", {
     eager: true,
@@ -28,37 +31,36 @@ function get(key, withLocale = true) {
     if (!withLocale) {
         const data = content[key];
         if (!data) console.warn(`[strapiClient] missing content: ${key}`);
-        return Promise.resolve(structuredClone(data ?? { data: null, meta: {} }));
+        return structuredClone(data ?? { data: null, meta: {} });
     }
-    const locale = LocalStorageUtil.getLocale();
+    const locale = getLocale();
     const localizedKey = `${key}.${locale}`;
     const data = content[localizedKey] ?? content[`${key}.de`];
     if (!data)
         console.warn(`[strapiClient] missing content: ${localizedKey}`);
-    return Promise.resolve(structuredClone(data ?? { data: null, meta: {} }));
+    return structuredClone(data ?? { data: null, meta: {} });
 }
 
 export function getStrapiBaseUrl() {
     return base;
 }
 
-export const fetchLogo = () => get("logo", false);
-export const fetchPageHeadline = () => get("page-headline");
-export const fetchCarousel = () => get("carousel");
-export const fetchRichtext = () => get("richtext");
-export const fetchRegistrationComponent = () => get("registration");
-export const fetchPrivacyPolicy = () => get("privacy-policy");
-export const fetchBugReport = () => get("bug-report");
-export const fetchRegistrationConfirmation = () =>
-    get("registration-confirmation");
-export const fetchImprint = () => get("impressum");
-export const fetchLegal = () => get("legal");
-export const fetchVideo = () => get("video");
-export const fetchBetaAgreement = () => get("beta-agreement");
-export const fetchHeadInsertion = () => get("head-insertion", false);
+export const getLogo = () => get("logo", false);
+export const getPageHeadline = () => get("page-headline");
+export const getCarousel = () => get("carousel");
+export const getRichtext = () => get("richtext");
+export const getRegistrationComponent = () => get("registration");
+export const getPrivacyPolicy = () => get("privacy-policy");
+export const getBugReport = () => get("bug-report");
+export const getRegistrationConfirmation = () => get("registration-confirmation");
+export const getImprint = () => get("impressum");
+export const getLegal = () => get("legal");
+export const getVideo = () => get("video");
+export const getBetaAgreement = () => get("beta-agreement");
+export const getHeadInsertion = () => get("head-insertion", false);
 
-export async function fetchTopBarData() {
-    const res = await get("topbar");
+export function getTopBarData() {
+    const res = get("topbar");
     const data = res.data;
     const navigationLinks = [
         { id: "start", label: data.mobileNavStart },
@@ -77,8 +79,8 @@ export async function fetchTopBarData() {
     };
 }
 
-export async function fetchTeaserData() {
-    const res = await get("teaser");
+export function getTeaserData() {
+    const res = get("teaser");
     return {
         headLineQuote: res.data.headLineQuote,
         headlineCited: res.data.headlineCited,
@@ -87,8 +89,8 @@ export async function fetchTeaserData() {
     };
 }
 
-export async function fetchMultiPlayerData() {
-    const res = await get("multiplayer");
+export function getMultiPlayerData() {
+    const res = get("multiplayer");
     return {
         bigCirlceText: res.data.bigCirlceText,
         cirlcleLeftDown: res.data.cirlcleLeftDown,
@@ -102,8 +104,8 @@ export async function fetchMultiPlayerData() {
     };
 }
 
-export async function fetchFooterData() {
-    const res = await get("footer");
+export function getFooterData() {
+    const res = get("footer");
     return {
         slogan: res.data.slogan,
         legalLinkText: res.data.legalLinkText,
@@ -114,8 +116,8 @@ export async function fetchFooterData() {
     };
 }
 
-export async function fetchInfoSteps() {
-    const res = await get("info-steps");
+export function getInfoSteps() {
+    const res = get("info-steps");
     const infoSteps = res.data.map((d) => ({
         title: d.title,
         icon: getStrapiBaseUrl() + (d.icon?.url ?? ""),
@@ -125,8 +127,8 @@ export async function fetchInfoSteps() {
     return { infoSteps };
 }
 
-export async function fetchInfoStepSectionData() {
-    const res = await get("info-steps-section");
+export function getInfoStepSectionData() {
+    const res = get("info-steps-section");
     return {
         headlineMobile: res.data.headlineMobile,
         desktopHeadline: res.data.desktopHeadline,

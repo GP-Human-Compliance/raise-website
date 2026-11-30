@@ -1,0 +1,33 @@
+# raise – yours to decide
+
+> raise ist eine KI-gestützte App für bessere Entscheidungen. Ein wissenschaftlich fundierter 5-Schritte-Prozess bringt Klarheit ins Entscheidungschaos und Kopf und Bauch in Einklang – im Alltag wie bei großen Lebensentscheidungen (Karriere, Beziehung, Investments, Urlaub …). Kostenlos für iOS und Android. Herausgeber: GP Human Compliance GmbH (im App Store: Gutmensch Palatina Human Compliance GmbH), Neustadt an der Weinstraße.
+>
+> English: raise is an AI-assisted decision-making app for iOS and Android, built around a science-based 5-step process. English pages live under https://www.raise-app.de/en/.
+
+## So funktioniert raise
+
+1. Thema: Du legst dein Thema fest; die KI hilft, den Kern der Frage zu finden.
+2. Kriterien: Du definierst, was du erreichen möchtest und welche Einschränkungen es gibt.
+3. Optionen: Du gibst deine Handlungsoptionen ein oder lässt sie dir von der KI vorschlagen.
+4. Bewertung: Die KI bewertet, welche Optionen am besten zu deinen Zielen passen.
+5. Entscheiden: Am Ende entscheidest du selbst – per Widerstandsmessung, mit deinem Bauchgefühl.
+
+Demnächst: raise Multiplayer für schnellere und fairere Gruppenentscheidungen.
+
+## Herunterladen
+
+- [raise im Apple App Store (iOS)](https://apps.apple.com/de/app/raise-yours-to-decide/id6740918070)
+- [raise bei Google Play (Android)](https://play.google.com/store/apps/details?id=de.entscheidungsos.app)
+- [raiseGPT](https://yourstodecide.de): der raise-Prozess als KI-Assistent direkt im Browser, ohne App-Store
+
+## Website
+
+- [Startseite (Deutsch)](https://www.raise-app.de/)
+- [Start page (English)](https://www.raise-app.de/en/)
+- [Datenschutzerklärung](https://www.raise-app.de/privacy) · [Privacy policy](https://www.raise-app.de/en/privacy)
+- [Impressum](https://www.raise-app.de/imprint) · [Imprint](https://www.raise-app.de/en/imprint)
+- [AGB](https://www.raise-app.de/terms) · [Terms](https://www.raise-app.de/en/terms)
+
+## Kontakt
+
+GP Human Compliance GmbH, Im Altenschemel 52, 67435 Neustadt an der Weinstraße, Deutschland · info@gp-hc.de · https://www.gp-hc.de

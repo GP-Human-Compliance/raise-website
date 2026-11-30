@@ -1,2 +1,4 @@
-// SPA-only build (ssr = false in +layout.server.ts), all routing is
-// client-side; the static adapter writes a single index.html fallback.
+// Every route is prerendered to its own HTML file at build time, so crawlers
+// get the full content without running JavaScript. The app still hydrates
+// and behaves as before in the browser.
+export const prerender = true;

@@ -11,8 +11,16 @@ const config = {
     preprocess: vitePreprocess(),
     kit: {
         adapter: adapter({
-            fallback: 'index.html'
+            // Unknown URLs: GitHub Pages serves 404.html (with HTTP 404), and
+            // this SPA shell renders the app's error page there. Real routes
+            // are prerendered (see src/routes/+layout.ts).
+            fallback: '404.html'
         }),
+        prerender: {
+            // '*' covers the German pages; list the English ones explicitly
+            // (they are also reachable via the language toggle links).
+            entries: ['*', '/en/', '/en/privacy', '/en/imprint', '/en/terms', '/en/beta', '/en/landing']
+        },
         paths: {
             base: basePath,
             relative: false

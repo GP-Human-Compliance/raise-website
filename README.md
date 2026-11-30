@@ -2,8 +2,24 @@
 
 Static landing site for [www.raise-app.de](https://www.raise-app.de).
 
-SvelteKit SPA built with `@sveltejs/adapter-static`, deployed to GitHub Pages
+SvelteKit site built with `@sveltejs/adapter-static`, deployed to GitHub Pages
 via the workflow in `.github/workflows/pages.yml`.
+
+Every route is **prerendered** (`src/routes/+layout.ts`), so each page ships
+as finished HTML with all its text — readable by search engines and AI
+crawlers without running JavaScript. Keep it that way:
+
+- Content getters in `src/lib/strapiClient.js` are synchronous; read content
+  at component init, not in `.then()` or `onMount` (that would leave the
+  prerendered HTML empty).
+- Don't touch `window`/`document`/`localStorage` at component init; use
+  `onMount`/`$effect` or the `browser` flag.
+- Language is part of the URL: German without prefix (`/`, `/privacy`),
+  English under `/en/` (`/en/`, `/en/privacy`), via the optional route
+  segment `src/routes/[[lang=lang]]`. Read it with `getLocale()` from
+  `src/lib/locale.ts`; build internal links with `localizedHref()`. New
+  English pages must be added to `prerender.entries` in `svelte.config.js`
+  and to `static/sitemap.xml`.
 
 ## Develop
 
@@ -15,7 +31,7 @@ npm run dev
 ## Build
 
 ```sh
-npm run build         # → build/  (with index.html + 404.html SPA fallback)
+npm run build         # → build/  (one .html per route + 404.html fallback)
 npm run preview
 ```
 
