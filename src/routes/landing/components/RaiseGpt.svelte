@@ -16,12 +16,12 @@
     //  Strapi/JSON content layer like the other sections.
     // ─────────────────────────────────────────────────────────────────────
     import { base } from "$app/paths";
-    import LocalStorageUtil from "$lib/localStorageUtil";
+    import { getLocale } from "$lib/locale";
     import { inview } from "svelte-inview";
     import { onMount } from "svelte";
 
     const APP_URL = "https://yourstodecide.de";
-    const locale = LocalStorageUtil.getLocale() === "en" ? "en" : "de";
+    const locale = getLocale();
 
     const copy = {
         de: {

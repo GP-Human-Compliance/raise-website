@@ -4,4 +4,9 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
     plugins: [tailwindcss(), sveltekit()],
+    ssr: {
+        // @rive-app/canvas ships as CommonJS; let Vite bundle it for the
+        // prerender step so its named exports (Rive, Layout, …) resolve.
+        noExternal: ["@rive-app/canvas"],
+    },
 });

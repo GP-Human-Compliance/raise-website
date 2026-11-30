@@ -30,7 +30,9 @@
         play();
     }
 
-    $: if (src) {
+    // Wait for the canvas: content is available synchronously now, so src is
+    // set before mount (and during prerender, where there is no canvas).
+    $: if (src && canvas) {
         const initRive = () => {
             rive = new Rive({
                 src: src,
@@ -45,13 +47,7 @@
             });
         };
 
-        // Versuche sofort
         initRive();
-
-        // Falls nicht sofort verfügbar, warte kurz
-        if (!canvas) {
-            setTimeout(initRive, 200);
-        }
 
         window.addEventListener("resize", () => rive?.resizeDrawingSurfaceToCanvas());
     }

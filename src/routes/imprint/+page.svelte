@@ -1,14 +1,13 @@
 <script lang="ts">
-    import { fetchImprint } from "$lib/strapiClient";
+    import Seo from "$lib/components/Seo.svelte";
+    import { getImprint } from "$lib/strapiClient";
     import { BlocksRenderer } from "blocks-svelte-renderer";
     import Heading from "../../lib/components/blocks/Heading.svelte";
 
-    let strapiData: any = null;
-
-    fetchImprint()
-        .then((data) => (strapiData = data))
-        .catch((err) => console.log(err));
+    const strapiData: any = getImprint();
 </script>
+
+<Seo title="{strapiData?.data?.title} – raise" path="/imprint" />
 
 <div class="bg-[#142831CC] min-h-screen">
     <div class="container w-fit">

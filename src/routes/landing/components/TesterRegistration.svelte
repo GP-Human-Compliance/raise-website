@@ -12,23 +12,20 @@
     //      (badges rendered once via a snippet, placed per breakpoint)
     // ─────────────────────────────────────────────────────────────────────
     import { base } from "$app/paths";
-    import LocalStorageUtil from "$lib/localStorageUtil";
-    import { fetchRegistrationComponent } from "$lib/strapiClient.js";
+    import { getLocale } from "$lib/locale";
+    import { getRegistrationComponent } from "$lib/strapiClient.js";
 
     const APPLE_STORE_URL = "https://apps.apple.com/de/app/raise-yours-to-decide/id6740918070";
     const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=de.entscheidungsos.app";
 
-    const locale = LocalStorageUtil.getLocale() === "en" ? "en" : "de";
+    const locale = getLocale();
 
     const copy = {
         de: { tagline: "yours to decide.", body1: "Der komplette RAISE-Prozess als App für iOS & Android –", body2: "dein Entscheidungs-Coach, immer griffbereit." },
         en: { tagline: "yours to decide.", body1: "The full RAISE process as an app for iOS & Android –", body2: "your decision coach, always at hand." },
     }[locale];
 
-    let strapiData: any = $state(null);
-    fetchRegistrationComponent()
-        .then((res) => (strapiData = res))
-        .catch(() => {});
+    const strapiData: any = getRegistrationComponent();
 </script>
 
 {#snippet storeBadges(cls: string)}

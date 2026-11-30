@@ -1,5 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
+    import Seo from "$lib/components/Seo.svelte";
+    import { getLocale } from "$lib/locale";
     import BugReport from "./components/BugReport.svelte";
     import Carousel from "./components/Carousel.svelte";
     import Footer from "./components/Footer.svelte";
@@ -11,6 +13,19 @@
     import TesterRegistration from "./components/TesterRegistration.svelte";
     import Topbar from "./components/Topbar.svelte";
     import VideoSection from "./components/VideoSection.svelte";
+
+    const seo = {
+        de: {
+            title: "raise – yours to decide | KI-App für bessere Entscheidungen",
+            description:
+                "Entscheiden geht auch einfach: raise führt dich mit KI in 5 Schritten zur richtigen Entscheidung – als App für iOS & Android.",
+        },
+        en: {
+            title: "raise – yours to decide | AI app for better decisions",
+            description:
+                "Find out how raise combines AI and the science of decision-making to empower better outcomes – as an app for iOS & Android.",
+        },
+    }[getLocale()];
 
     let scrollY = $state(0);
     let raf: number | null = null;
@@ -101,6 +116,9 @@
         };
     });
 </script>
+
+<!-- /landing renders the same page; canonical points both at the start page. -->
+<Seo title={seo.title} description={seo.description} path="/" />
 
 <div class="relative">
     <!-- Globaler Parallax-Hintergrund -->

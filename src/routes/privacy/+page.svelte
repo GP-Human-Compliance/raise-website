@@ -1,16 +1,13 @@
 <script lang="ts">
+    import Seo from "$lib/components/Seo.svelte";
     import Heading from "$lib/components/blocks/Heading.svelte";
-    import { fetchPrivacyPolicy } from "$lib/strapiClient";
+    import { getPrivacyPolicy } from "$lib/strapiClient";
     import { BlocksRenderer } from "blocks-svelte-renderer";
 
-    let strapiData: any = null;
-
-    fetchPrivacyPolicy()
-        .then((data) => {
-            strapiData = data;
-        })
-        .catch((err) => console.log(err));
+    const strapiData: any = getPrivacyPolicy();
 </script>
+
+<Seo title="{strapiData?.data?.title} – raise" path="/privacy" />
 
 <div class="bg-[#142831CC] min-h-screen">
     <div class="container w-fit">

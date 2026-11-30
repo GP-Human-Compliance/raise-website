@@ -1,14 +1,13 @@
 <script lang="ts">
-    import { fetchBetaAgreement } from "$lib/strapiClient";
+    import Seo from "$lib/components/Seo.svelte";
+    import { getBetaAgreement } from "$lib/strapiClient";
     import { BlocksRenderer } from "blocks-svelte-renderer";
     import Heading from "../../lib/components/blocks/Heading.svelte";
 
-    let strapiData: any = null;
-
-    fetchBetaAgreement()
-        .then((data) => (strapiData = data))
-        .catch((err) => console.log(err));
+    const strapiData: any = getBetaAgreement();
 </script>
+
+<Seo title="{strapiData?.data?.title} – raise" path="/beta" />
 
 <div class="bg-[#142831CC] min-h-screen">
     <div class="container w-fit">

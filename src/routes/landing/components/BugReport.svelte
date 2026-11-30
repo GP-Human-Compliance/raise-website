@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { fetchBugReport } from "$lib/strapiClient";
+    import { getBugReport } from "$lib/strapiClient";
     import { onMount } from "svelte";
 
     // ===== REVEAL/HIDE ANIMATION =====
@@ -7,10 +7,9 @@
     let bugReportOpacity = $state(0);
     let bugReportTranslateY = $state(50);
     let bugReportInView = $state(false);
-    let mailtoLink = $state("");
-    let buttonText = $state("");
-    let textUnderButton = $state("");
-    let subText = $state("");
+    const { data } = getBugReport();
+    const mailtoLink = `mailto:${encodeURIComponent(data.mailto)}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+    const { buttonText, textUnderButton, subText } = data;
 
     // ===== SCROLL-BASIERTE ANIMATION =====
     function handleBugReportScroll() {
@@ -44,12 +43,6 @@
     }
 
     onMount(() => {
-        fetchBugReport().then((res) => {
-            mailtoLink = `mailto:${encodeURIComponent(res.data.mailto)}?subject=${encodeURIComponent(res.data.subject)}&body=${encodeURIComponent(res.data.body)}`;
-            textUnderButton = res.data.textUnderButton;
-            subText = res.data.subText;
-            buttonText = res.data.buttonText;
-        });
         window.addEventListener("scroll", handleBugReportScroll, { passive: true });
         return () => {
             window.removeEventListener("scroll", handleBugReportScroll);

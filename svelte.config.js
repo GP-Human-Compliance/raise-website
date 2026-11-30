@@ -11,7 +11,10 @@ const config = {
     preprocess: vitePreprocess(),
     kit: {
         adapter: adapter({
-            fallback: 'index.html'
+            // Unknown URLs: GitHub Pages serves 404.html (with HTTP 404), and
+            // this SPA shell renders the app's error page there. Real routes
+            // are prerendered (see src/routes/+layout.ts).
+            fallback: '404.html'
         }),
         paths: {
             base: basePath,

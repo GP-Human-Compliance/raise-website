@@ -1,41 +1,25 @@
 <script lang="ts">
     import Logo from "$lib/components/Logo.svelte";
-    import LocalStorageUtil from "$lib/localStorageUtil";
-    import { fetchLogo, getStrapiBaseUrl, fetchTopBarData } from "$lib/strapiClient.js";
+    import { locale, setLocale } from "$lib/locale";
+    import { getTopBarData } from "$lib/strapiClient.js";
     import type { Locale } from "$lib/types";
     import { fly } from "svelte/transition";
 
     let scrollPosition = $state(0);
     let scrolling = $state<"up" | "down" | undefined>(undefined);
     let prevScrollPosition = $state(0);
-    let logoData: any = $state(null);
     let isMinimized = $state(false);
     let isAnimating = $state(false);
     let isMobileMenuOpen = $state(false);
 
     // Navigation Links
-    let navigationLinks: { id: string; label: string }[] = $state([]);
-    let testerRegistrationButtonText: string = $state("");
-    let mobileMenueButtonCloseText: string = $state("");
-    let bugReportButtonText: string = $state("");
+    const { navigationLinks, testerRegistrationButtonText, mobileMenueButtonCloseText, bugReportButtonText } =
+        getTopBarData();
 
-    function setLanguage(locale: Locale) {
-        LocalStorageUtil.setLocale(locale);
-        window.location.href = window.location.pathname;
+    // The root layout re-mounts the page on locale change, so no reload needed.
+    function setLanguage(next: Locale) {
+        setLocale(next);
     }
-
-    fetchLogo()
-        .then((data) => (logoData = data))
-        .catch(() => {});
-
-    fetchTopBarData()
-        .then((data) => {
-            navigationLinks = data.navigationLinks;
-            testerRegistrationButtonText = data.testerRegistrationButtonText;
-            mobileMenueButtonCloseText = data.mobileMenueButtonCloseText;
-            bugReportButtonText = data.bugReportButtonText;
-        })
-        .catch(() => {});
 
     // Mobile Menu Toggle
     function toggleMobileMenu() {
@@ -114,10 +98,10 @@
                     ? 'text-sm lg:text-base'
                     : 'text-base lg:text-lg'}"
                 style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);"
-                on:click={() => setLanguage(LocalStorageUtil.getLocale() === "de" ? "en" : "de")}>
-                <span class={`${LocalStorageUtil.getLocale() === "de" ? "font-bold" : "font-light"}`}>DE</span>
+                on:click={() => setLanguage($locale === "de" ? "en" : "de")}>
+                <span class={`${$locale === "de" ? "font-bold" : "font-light"}`}>DE</span>
                 <span class="font-light"> / </span>
-                <span class={`${LocalStorageUtil.getLocale() === "en" ? "font-bold" : "font-light"}`}>EN</span>
+                <span class={`${$locale === "en" ? "font-bold" : "font-light"}`}>EN</span>
             </button>
             <a
                 href="#bugreport"
@@ -173,10 +157,10 @@
                 style="font-size: {isMinimized
                     ? '14px'
                     : '16px'};transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);"
-                on:click={() => setLanguage(LocalStorageUtil.getLocale() === "de" ? "en" : "de")}>
-                <span class={`${LocalStorageUtil.getLocale() === "de" ? "font-bold" : "font-light"}`}>DE</span>
+                on:click={() => setLanguage($locale === "de" ? "en" : "de")}>
+                <span class={`${$locale === "de" ? "font-bold" : "font-light"}`}>DE</span>
                 <span class="font-light"> / </span>
-                <span class={`${LocalStorageUtil.getLocale() === "en" ? "font-bold" : "font-light"}`}>EN</span>
+                <span class={`${$locale === "en" ? "font-bold" : "font-light"}`}>EN</span>
             </button>
 
             <!-- Burger Menu -->

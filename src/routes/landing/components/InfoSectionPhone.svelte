@@ -39,7 +39,9 @@
         }, 500);
     }
 
-    $: if (src) {
+    // Wait for the canvas: content is available synchronously now, so src is
+    // set before mount (and during prerender, where there is no canvas).
+    $: if (src && canvas) {
         rive = new Rive({
             src: src,
             canvas,
@@ -150,7 +152,8 @@
 
     onMount(() => {
         return () => {
-            rive.cleanup();
+            // May be unset if the page re-mounts (language switch) before the canvas bound.
+            rive?.cleanup();
         };
     });
 </script>

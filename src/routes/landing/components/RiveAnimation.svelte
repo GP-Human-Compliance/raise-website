@@ -53,7 +53,9 @@
         };
     });
 
-    $: if (src) {
+    // Wait for the canvas: content is available synchronously now, so src is
+    // set before mount (and during prerender, where there is no canvas).
+    $: if (src && canvas) {
         rive = new Rive({
             src: src,
             canvas,

@@ -1,13 +1,9 @@
 <script lang="ts">
-    import { fetchLogo, getStrapiBaseUrl } from "$lib/strapiClient";
+    import { getLogo, getStrapiBaseUrl } from "$lib/strapiClient";
 
     export let contentClass = "";
 
-    let logoData: any = null;
-
-    fetchLogo()
-        .then((data) => (logoData = data))
-        .catch(() => {});
+    const logoData: any = getLogo();
 
     function scrollToTop() {
         window.scrollTo({

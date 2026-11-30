@@ -1,5 +1,5 @@
 <script lang="ts">
-    import LocalStorageUtil from "$lib/localStorageUtil";
+    import { getLocale } from "$lib/locale";
     import { BlocksRenderer } from "blocks-svelte-renderer";
     import { onMount } from "svelte";
     import Heading from "./blocks/Heading.svelte";
@@ -47,20 +47,22 @@
     on:click|self={() => dialogRef?.close()}
     class="dialog mx-auto top-[50%] translate-y-[-50%] text-black round-2xl md:rounded-4xl bg-gradient-to-tl from-[#EAD8D6] to-[#E7EBF7]">
     <div class="h-[65vh] md:h-[80vh] container overflow-scroll">
-        <h1 class="text-xl sm:text-2xl md:text-4xl lg:text-6xl text-center font-bold pt-10" bind:this={titleElement}>
+        <h2 class="text-xl sm:text-2xl md:text-4xl lg:text-6xl text-center font-bold pt-10" bind:this={titleElement}>
             {strapiData?.data?.title}
-        </h1>
+        </h2>
         <div class="w-fit m-5">
-            <BlocksRenderer
-                blocks={{
-                    heading: Heading,
-                }}
-                content={strapiData?.data?.content} />
+            {#if strapiData?.data?.content}
+                <BlocksRenderer
+                    blocks={{
+                        heading: Heading,
+                    }}
+                    content={strapiData.data.content} />
+            {/if}
         </div>
     </div>
     <div class="h-[70px] bg-[#00000022] flex items-center px-5">
         <button class="btn flex-12/12" on:click={() => dialogRef?.close()}
-            >{LocalStorageUtil.getLocale() === "de" ? "Schließen" : "Close"}</button>
+            >{getLocale() === "de" ? "Schließen" : "Close"}</button>
     </div>
 </dialog>
 

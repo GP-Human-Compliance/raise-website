@@ -1,6 +1,6 @@
 <script lang="ts">
     import Marquee from "$lib/components/Marquee.svelte";
-    import { fetchCarousel, fetchRichtext, getStrapiBaseUrl } from "$lib/strapiClient.js";
+    import { getCarousel, getRichtext, getStrapiBaseUrl } from "$lib/strapiClient.js";
     import { onMount } from "svelte";
     import { inview } from "svelte-inview";
     import Swiper from "swiper";
@@ -13,8 +13,8 @@
     let inView = $state(false);
     let swiperEl: any;
     let swiper: Swiper | null = null;
-    let carouselData: any = $state(null);
-    let richtextData: any = $state(null);
+    const carouselData: any = getCarousel();
+    const richtextData: any = getRichtext();
 
     // ===== BUTTON TEXT HOVER ANIMATION =====
     let isHovering = $state(false);
@@ -39,28 +39,12 @@
     let bottomHeadlineTranslateY = $state(0);
     let bottomHeadlineTranslateX = $state(80); // Größere horizontale Verschiebung
     let headlinesInView = $state(false);
-    let buttonAnimationSrc: string = $state("");
-
-    let line1Images: any[] = $state([]);
-    let line2Images: any[] = $state([]);
-    let line3Images: any[] = $state([]);
-
-    // Carousel-Daten von Strapi laden
-    fetchCarousel()
-        .then((data) => {
-            carouselData = data;
-            line1Images = carouselData.data.line_1.image.sort((a: any, b: any) => a.name.localeCompare(b.name));
-            line2Images = carouselData.data.line_2.image.sort((a: any, b: any) => a.name.localeCompare(b.name));
-            line3Images = carouselData.data.line_3.image.sort((a: any, b: any) => a.name.localeCompare(b.name));
-            // TODO: should be done like Multiplayer Animation
-            buttonAnimationSrc = getStrapiBaseUrl() + carouselData?.data.buttonAnimation.url;
-        })
-        .catch(() => {});
-
-    // Richtext-Daten von Strapi laden
-    fetchRichtext()
-        .then((data) => (richtextData = data))
-        .catch(() => {});
+    const byName = (a: any, b: any) => a.name.localeCompare(b.name);
+    const line1Images: any[] = carouselData.data.line_1.image.sort(byName);
+    const line2Images: any[] = carouselData.data.line_2.image.sort(byName);
+    const line3Images: any[] = carouselData.data.line_3.image.sort(byName);
+    // TODO: should be done like Multiplayer Animation
+    const buttonAnimationSrc: string = getStrapiBaseUrl() + carouselData?.data.buttonAnimation.url;
 
     function getMobileImageUrls() {
         if (!carouselData?.data) {

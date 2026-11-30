@@ -1,25 +1,11 @@
 <script lang="ts">
-    import { fetchMultiPlayerData } from "$lib/strapiClient";
+    import { getMultiPlayerData } from "$lib/strapiClient";
     import { onMount } from "svelte";
     import MultiplayerRiveAnimation from "./MultiplayerRiveAnimation.svelte";
 
-    let bigCirlceText: string = $state("");
-    let cirlcleLeftDown: string = $state("");
-    let cirlcleRightUp: string = $state("");
-    let mobileHeadline: string = $state("");
-    let mobileSubText: string = $state("");
-    let mobileUnderCirlcle: string = $state("");
-    let riveSrc: string = $state("");
-
-    fetchMultiPlayerData().then((data) => {
-        bigCirlceText = data.bigCirlceText;
-        cirlcleLeftDown = data.cirlcleLeftDown;
-        cirlcleRightUp = data.cirlcleRightUp;
-        mobileHeadline = data.mobileHeadline;
-        mobileSubText = data.mobileSubText;
-        mobileUnderCirlcle = data.mobileUnderCirlcle;
-        riveSrc = data.multiplayerAnimationUrl || "/images/rive/Multiplayer_animation.riv";
-    });
+    const { bigCirlceText, cirlcleLeftDown, cirlcleRightUp, mobileHeadline, mobileSubText, mobileUnderCirlcle, multiplayerAnimationUrl } =
+        getMultiPlayerData();
+    const riveSrc: string = multiplayerAnimationUrl || "/images/rive/Multiplayer_animation.riv";
 
     // ===== REVEAL/HIDE ANIMATION (nur für Section, nicht für Kreise) =====
     let mpElement: HTMLElement;

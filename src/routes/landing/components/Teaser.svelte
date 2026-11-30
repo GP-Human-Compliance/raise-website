@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { fetchTeaserData } from "$lib/strapiClient";
+    import { getTeaserData } from "$lib/strapiClient";
     import { onMount } from "svelte";
     import { inview } from "svelte-inview";
 
@@ -14,19 +14,7 @@
     let bonaparteOffset = 0;
     let inView = false;
 
-    let headLineQuote: string | undefined;
-    let headlineCited: string;
-    let subText: string;
-    let imgSrc: string;
-
-    fetchTeaserData()
-        .then((data) => {
-            headLineQuote = data.headLineQuote;
-            headlineCited = data.headlineCited;
-            subText = data.subText;
-            imgSrc = data.teaserImageSrc;
-        })
-        .catch(() => {});
+    const { headLineQuote, headlineCited, subText, teaserImageSrc: imgSrc } = getTeaserData();
 
     // Check if device is mobile based on width
     function checkIsMobile() {

@@ -1,16 +1,13 @@
 <script lang="ts">
+    import Seo from "$lib/components/Seo.svelte";
     import Heading from "$lib/components/blocks/Heading.svelte";
-    import { fetchLegal } from "$lib/strapiClient";
+    import { getLegal } from "$lib/strapiClient";
     import { BlocksRenderer } from "blocks-svelte-renderer";
 
-    let strapiData: any = null;
-
-    fetchLegal()
-        .then((data) => {
-            strapiData = data;
-        })
-        .catch((err) => console.log(err));
+    const strapiData: any = getLegal();
 </script>
+
+<Seo title="{strapiData?.data?.title} – raise" path="/terms" />
 
 <div class="bg-[#142831CC] min-h-screen">
     <div class="container w-fit">

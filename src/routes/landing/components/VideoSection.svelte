@@ -1,27 +1,20 @@
 <script lang="ts">
     import { base } from "$app/paths";
-    import LocalStorageUtil from "$lib/localStorageUtil";
-    import { fetchVideo } from "$lib/strapiClient";
-    import { onMount } from "svelte";
+    import { getLocale } from "$lib/locale";
+    import { getVideo } from "$lib/strapiClient";
     import { inview } from "svelte-inview";
 
     let scrollY = $state(0);
 
     let played = $state(false);
-    let youtubeId: string = $state("");
-    let videoSubline: string = $state("");
-    const locale = $derived(LocalStorageUtil.getLocale());
+    const video = getVideo();
+    const youtubeId: string = video.data?.youtubeId ?? "";
+    const videoSubline: string = video.data?.videoSubline ?? "";
+    const locale = getLocale();
 
     let inView = $state(false);
 
     let scale = $derived(!inView ? 1 : 1 - scrollY * 0.0008);
-
-    onMount(() => {
-        fetchVideo().then((res) => {
-            youtubeId = res.data?.youtubeId ?? "";
-            videoSubline = res.data?.videoSubline ?? "";
-        });
-    });
 
     function play() {
         played = true;

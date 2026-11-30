@@ -1,28 +1,22 @@
 <script lang="ts">
     import { base } from "$app/paths";
     import CustomDialog from "$lib/components/CustomDialog.svelte";
-    import { fetchBetaAgreement, fetchFooterData, fetchImprint, fetchLegal, fetchPrivacyPolicy } from "$lib/strapiClient";
+    import { getBetaAgreement, getFooterData, getImprint, getLegal, getPrivacyPolicy } from "$lib/strapiClient";
 
     let legalOpen: boolean = $state(false);
     let impressOpen: boolean = $state(false);
     let privacyOpen: boolean = $state(false);
     let betaAgreementOpen: boolean = $state(false);
 
-    let slogan: string = $state("");
-    let legalLinkText: string = $state("");
-    let imprintLinkText: string = $state("");
-    let privacyLinkText: string = $state("");
-    let betaLinkText: string = $state("");
-    let logoUrl: string = $state("");
+    const { legalLinkText, imprintLinkText, privacyLinkText, betaLinkText, logo: logoUrl } = getFooterData();
 
-    fetchFooterData().then((strapiData) => {
-        slogan = strapiData.slogan;
-        legalLinkText = strapiData.legalLinkText;
-        imprintLinkText = strapiData.imprintLinkText;
-        privacyLinkText = strapiData.privacyLinkText;
-        betaLinkText = strapiData.betaLinkText;
-        logoUrl = strapiData.logo;
-    });
+    // Legal links are real <a href> links so crawlers (and "open in new tab")
+    // reach the standalone pages; a plain click still opens the dialog.
+    function openDialog(event: MouseEvent, open: () => void) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        open();
+    }
 
     function scrollToTop() {
         window.scrollTo({
@@ -60,10 +54,10 @@
     }
 </script>
 
-<CustomDialog open={betaAgreementOpen} onClose={handleCloseBetaAgreement} fetchFunction={fetchBetaAgreement}/>
-<CustomDialog open={legalOpen} onClose={handleCloseLegal} fetchFunction={fetchLegal}/>
-<CustomDialog open={impressOpen} onClose={handleCloseImpress} fetchFunction={fetchImprint}/>
-<CustomDialog open={privacyOpen} onClose={handleClosePrivacy} fetchFunction={fetchPrivacyPolicy}/>
+<CustomDialog open={betaAgreementOpen} onClose={handleCloseBetaAgreement} fetchFunction={getBetaAgreement}/>
+<CustomDialog open={legalOpen} onClose={handleCloseLegal} fetchFunction={getLegal}/>
+<CustomDialog open={impressOpen} onClose={handleCloseImpress} fetchFunction={getImprint}/>
+<CustomDialog open={privacyOpen} onClose={handleClosePrivacy} fetchFunction={getPrivacyPolicy}/>
 
 <div class="w-full px-5 py-20 md:px-10 md:py-20 bg-black">
     <div class="max-w-[1060px] mx-auto px-4">
@@ -71,20 +65,28 @@
             <div class="flex items-center space-x-3">
                 <a href="{base}/">
                     <div class="inline cursor-pointer" on:click={scrollToTop}>
-                        <img src={logoUrl} class="w-auto h-[103px]" />
+                        <img src={logoUrl} alt="raise" class="w-auto h-[103px]" />
                     </div>
                 </a>
             </div>
 
             <div class="flex flex-col text-right font-thin text-sm sm:text-base space-y-1">
-                <span on:click={handleOpenLegal} class="hover:underline hover:text-[#4FCAA7] transition-colors"
-                    >{legalLinkText}</span>
-                <span on:click={handleOpenPrivacy} class="hover:underline hover:text-[#4FCAA7] transition-colors"
-                    >{privacyLinkText}</span>
-                <span on:click={handleOpenBetaAgreement} class="hover:underline hover:text-[#4FCAA7] transition-colors"
-                    >{betaLinkText}</span>
-                <span on:click={handleOpenImpress} class="hover:underline hover:text-[#4FCAA7] transition-colors"
-                    >{imprintLinkText}</span>
+                <a
+                    href="{base}/terms"
+                    on:click={(e) => openDialog(e, handleOpenLegal)}
+                    class="hover:underline hover:text-[#4FCAA7] transition-colors">{legalLinkText}</a>
+                <a
+                    href="{base}/privacy"
+                    on:click={(e) => openDialog(e, handleOpenPrivacy)}
+                    class="hover:underline hover:text-[#4FCAA7] transition-colors">{privacyLinkText}</a>
+                <a
+                    href="{base}/beta"
+                    on:click={(e) => openDialog(e, handleOpenBetaAgreement)}
+                    class="hover:underline hover:text-[#4FCAA7] transition-colors">{betaLinkText}</a>
+                <a
+                    href="{base}/imprint"
+                    on:click={(e) => openDialog(e, handleOpenImpress)}
+                    class="hover:underline hover:text-[#4FCAA7] transition-colors">{imprintLinkText}</a>
             </div>
         </div>
     </div>

@@ -1,33 +1,21 @@
 <script lang="ts">
-    import { fetchInfoSteps, fetchInfoStepSectionData } from "$lib/strapiClient";
+    import { getInfoStepSectionData, getInfoSteps } from "$lib/strapiClient";
     import type { InfoStep } from "$lib/types";
-    import { onMount } from "svelte";
     import { inview } from "svelte-inview";
     import InfoSectionPhone from "./InfoSectionPhone.svelte";
 
-    let headlineMobile: string = "";
+    const infoStepsRes = getInfoSteps();
+    const infoStepsSectionRes = getInfoStepSectionData();
 
-    let elements: InfoStep[] = [];
-    let arrowDownImage: string = "";
-    let arrowUpImage: string = "";
-    let phoneImage: string = "";
-    let phoneScreenAnimation: string = "";
-
-    let desktopHeadline: string = "";
-    let desktopSubHeading: string = "";
-
-    onMount(async () => {
-        const infoStepsRes = await fetchInfoSteps();
-        const infoStepsSectionRes = await fetchInfoStepSectionData();
-        headlineMobile = infoStepsSectionRes.headlineMobile;
-        desktopHeadline = infoStepsSectionRes.desktopHeadline;
-        desktopSubHeading = infoStepsSectionRes.desktopSubHeading;
-        elements = infoStepsRes.infoSteps.sort((a: any, b: any) => a.sortOrder - b.sortOrder);
-        arrowDownImage = infoStepsSectionRes.arrowDownImage;
-        arrowUpImage = infoStepsSectionRes.arrowUpImage;
-        phoneImage = infoStepsSectionRes.phoneImage;
-        phoneScreenAnimation = infoStepsSectionRes.phoneScreenAnimation || "/images/rive/Phone_Screen_animation.riv";
-    });
+    const headlineMobile: string = infoStepsSectionRes.headlineMobile;
+    const desktopHeadline: string = infoStepsSectionRes.desktopHeadline;
+    const desktopSubHeading: string = infoStepsSectionRes.desktopSubHeading;
+    const elements: InfoStep[] = infoStepsRes.infoSteps.sort((a: any, b: any) => a.sortOrder - b.sortOrder);
+    const arrowDownImage: string = infoStepsSectionRes.arrowDownImage;
+    const arrowUpImage: string = infoStepsSectionRes.arrowUpImage;
+    const phoneImage: string = infoStepsSectionRes.phoneImage;
+    const phoneScreenAnimation: string =
+        infoStepsSectionRes.phoneScreenAnimation || "/images/rive/Phone_Screen_animation.riv";
 
     let phoneInView = false;
     let cardSectionInView = false;
