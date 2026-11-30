@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import Seo from "$lib/components/Seo.svelte";
+    import StructuredData from "$lib/components/StructuredData.svelte";
     import { getLocale } from "$lib/locale";
     import BugReport from "./components/BugReport.svelte";
     import Carousel from "./components/Carousel.svelte";
@@ -119,6 +120,7 @@
 
 <!-- /landing renders the same page; canonical points both at the start page. -->
 <Seo title={seo.title} description={seo.description} path="/" />
+<StructuredData />
 
 <div class="relative">
     <!-- Globaler Parallax-Hintergrund -->
