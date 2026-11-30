@@ -1,6 +1,6 @@
 # raise – yours to decide
 
-> raise ist eine KI-gestützte App für bessere Entscheidungen. Ein wissenschaftlich fundierter 5-Schritte-Prozess bringt Klarheit ins Entscheidungschaos und Kopf und Bauch in Einklang – im Alltag wie bei großen Lebensentscheidungen (Karriere, Beziehung, Investments, Urlaub …). Kostenlos für iOS und Android. Herausgeber: GP Human Compliance GmbH (im App Store: Gutmensch Palatina Human Compliance GmbH), Neustadt an der Weinstraße.
+> raise ist eine KI-gestützte App für bessere Entscheidungen. Ein wissenschaftlich fundierter 5-Schritte-Prozess bringt Klarheit ins Entscheidungschaos und Kopf und Bauch in Einklang – im Alltag wie bei großen Lebensentscheidungen (Karriere, Beziehung, Investments, Urlaub …). Kostenlos für iOS und Android. Herausgeber: GP Human Compliance GmbH (im App Store: Gutmensch Palatina Human Compliance GmbH).
 >
 > English: raise is an AI-assisted decision-making app for iOS and Android, built around a science-based 5-step process. English pages live under https://www.raise-app.de/en/.
 
@@ -30,4 +30,4 @@ Demnächst: raise Multiplayer für schnellere und fairere Gruppenentscheidungen.
 
 ## Kontakt
 
-GP Human Compliance GmbH, Im Altenschemel 52, 67435 Neustadt an der Weinstraße, Deutschland · info@gp-hc.de · https://www.gp-hc.de
+GP Human Compliance GmbH · info@gp-hc.de · https://www.gp-hc.de
