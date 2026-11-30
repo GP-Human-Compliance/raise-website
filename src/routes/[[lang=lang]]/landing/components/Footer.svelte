@@ -20,10 +20,7 @@
 
     // Visible publisher line: plain text that every crawler and AI reader keeps
     // (unlike JSON-LD, which many text extractors drop).
-    const publisher = {
-        de: { before: "raise ist ein Produkt der", after: ", Neustadt an der Weinstraße." },
-        en: { before: "raise is a product of", after: ", Neustadt an der Weinstraße, Germany." },
-    }[getLocale()];
+    const publisher = getLocale() === "en" ? "raise is a product of" : "raise ist ein Produkt der";
 
     function scrollToTop() {
         window.scrollTo({
@@ -97,8 +94,8 @@
             </div>
         </div>
         <p class="mt-12 text-xs sm:text-sm font-thin text-white/60">
-            {publisher.before}
-            <a href="https://www.gp-hc.de" class="hover:underline hover:text-[#4FCAA7] transition-colors">GP Human Compliance GmbH</a>{publisher.after}
+            {publisher}
+            <a href="https://www.gp-hc.de" class="hover:underline hover:text-[#4FCAA7] transition-colors">GP Human Compliance GmbH</a>.
         </p>
     </div>
 </div>
