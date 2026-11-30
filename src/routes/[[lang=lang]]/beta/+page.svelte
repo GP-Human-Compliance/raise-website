@@ -1,13 +1,13 @@
 <script lang="ts">
     import Seo from "$lib/components/Seo.svelte";
-    import { getImprint } from "$lib/strapiClient";
+    import { getBetaAgreement } from "$lib/strapiClient";
     import { BlocksRenderer } from "blocks-svelte-renderer";
-    import Heading from "../../lib/components/blocks/Heading.svelte";
+    import Heading from "$lib/components/blocks/Heading.svelte";
 
-    const strapiData: any = getImprint();
+    const strapiData: any = getBetaAgreement();
 </script>
 
-<Seo title="{strapiData?.data?.title} – raise" path="/imprint" />
+<Seo title="{strapiData?.data?.title} – raise" path="/beta" />
 
 <div class="bg-[#142831CC] min-h-screen">
     <div class="container w-fit">

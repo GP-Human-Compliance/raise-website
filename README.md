@@ -14,9 +14,12 @@ crawlers without running JavaScript. Keep it that way:
   prerendered HTML empty).
 - Don't touch `window`/`document`/`localStorage` at component init; use
   `onMount`/`$effect` or the `browser` flag.
-- Prerendered HTML is German. The visitor's language comes from
-  `src/lib/locale.ts`; after mount the root layout switches to the stored
-  language and re-mounts the page.
+- Language is part of the URL: German without prefix (`/`, `/privacy`),
+  English under `/en/` (`/en/`, `/en/privacy`), via the optional route
+  segment `src/routes/[[lang=lang]]`. Read it with `getLocale()` from
+  `src/lib/locale.ts`; build internal links with `localizedHref()`. New
+  English pages must be added to `prerender.entries` in `svelte.config.js`
+  and to `static/sitemap.xml`.
 
 ## Develop
 

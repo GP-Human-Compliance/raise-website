@@ -11,6 +11,10 @@
     const youtubeId: string = video.data?.youtubeId ?? "";
     const videoSubline: string = video.data?.videoSubline ?? "";
     const locale = getLocale();
+    const consent = {
+        de: { label: "Video abspielen (lädt YouTube)", note: "Beim Abspielen wird eine Verbindung zu YouTube hergestellt." },
+        en: { label: "Play video (loads YouTube)", note: "Playing the video connects to YouTube." },
+    }[locale];
 
     let inView = $state(false);
 
@@ -42,7 +46,7 @@
                     type="button"
                     on:click={play}
                     class="absolute inset-0 w-full h-full cursor-pointer group"
-                    aria-label="Video abspielen (lädt YouTube)">
+                    aria-label={consent.label}>
                     <img
                         src="{base}/images/video-thumb-{locale}.jpg"
                         alt=""
@@ -53,7 +57,7 @@
                         </span>
                     </div>
                     <div class="absolute bottom-2 right-2 text-[10px] md:text-xs px-2 py-1 rounded bg-black/50 text-white pointer-events-none">
-                        Beim Abspielen wird eine Verbindung zu YouTube hergestellt.
+                        {consent.note}
                     </div>
                 </button>
             {:else if youtubeId}

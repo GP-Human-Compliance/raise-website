@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { base } from "$app/paths";
     import CustomDialog from "$lib/components/CustomDialog.svelte";
+    import { localizedHref } from "$lib/locale";
     import { getBetaAgreement, getFooterData, getImprint, getLegal, getPrivacyPolicy } from "$lib/strapiClient";
 
     let legalOpen: boolean = $state(false);
@@ -63,7 +63,7 @@
     <div class="max-w-[1060px] mx-auto px-4">
         <div class="bg-black text-white flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <a href="{base}/">
+                <a href={localizedHref("/")}>
                     <div class="inline cursor-pointer" on:click={scrollToTop}>
                         <img src={logoUrl} alt="raise" class="w-auto h-[103px]" />
                     </div>
@@ -72,19 +72,19 @@
 
             <div class="flex flex-col text-right font-thin text-sm sm:text-base space-y-1">
                 <a
-                    href="{base}/terms"
+                    href={localizedHref("/terms")}
                     on:click={(e) => openDialog(e, handleOpenLegal)}
                     class="hover:underline hover:text-[#4FCAA7] transition-colors">{legalLinkText}</a>
                 <a
-                    href="{base}/privacy"
+                    href={localizedHref("/privacy")}
                     on:click={(e) => openDialog(e, handleOpenPrivacy)}
                     class="hover:underline hover:text-[#4FCAA7] transition-colors">{privacyLinkText}</a>
                 <a
-                    href="{base}/beta"
+                    href={localizedHref("/beta")}
                     on:click={(e) => openDialog(e, handleOpenBetaAgreement)}
                     class="hover:underline hover:text-[#4FCAA7] transition-colors">{betaLinkText}</a>
                 <a
-                    href="{base}/imprint"
+                    href={localizedHref("/imprint")}
                     on:click={(e) => openDialog(e, handleOpenImpress)}
                     class="hover:underline hover:text-[#4FCAA7] transition-colors">{imprintLinkText}</a>
             </div>

@@ -1,35 +1,48 @@
-// Active UI locale.
+// Language comes from the URL: /en/... is English, everything else German.
+// Every page is prerendered in both languages (see src/routes/[[lang=lang]]),
+// so crawlers get a separate, complete URL per language.
 //
-// The site is prerendered at build time, where there is no localStorage, so
-// the store always starts at DEFAULT_LOCALE. That way the prerendered HTML
-// (what crawlers see) and the first client render (hydration) agree. After
-// mount, the root layout calls initLocale(), which switches to the visitor's
-// stored choice; the layout re-mounts the page via {#key $locale}, so every
-// component re-reads its content in the new language.
+// getLocale() reads SvelteKit's page state, so call it during component
+// init (or anywhere client-side) — that is where all content is read.
 
 import { browser } from "$app/environment";
+import { base } from "$app/paths";
+import { page } from "$app/state";
 import type { Locale } from "$lib/types";
-import { get, writable } from "svelte/store";
 
 export const DEFAULT_LOCALE: Locale = "de";
 
 const STORAGE_KEY = "locale";
 
-export const locale = writable<Locale>(DEFAULT_LOCALE);
-
-/** Current locale, read once (components re-read it on re-mount). */
 export function getLocale(): Locale {
-    return get(locale);
+    return page.params.lang === "en" ? "en" : DEFAULT_LOCALE;
 }
 
-/** Switches the UI language and remembers the choice. */
-export function setLocale(next: Locale) {
-    if (browser) localStorage.setItem(STORAGE_KEY, next);
-    locale.set(next);
+/** Language-neutral path ("/", "/privacy") -> public path for a locale, without base. */
+export function langPath(path: string, locale: Locale): string {
+    if (locale === DEFAULT_LOCALE) return path;
+    return path === "/" ? "/en/" : `/en${path}`;
 }
 
-/** Applies the visitor's stored language. Call once, client-side, after mount. */
-export function initLocale() {
-    if (!browser) return;
-    if (localStorage.getItem(STORAGE_KEY) === "en") locale.set("en");
+/** Link target for a language-neutral path in the given (default: current) locale. */
+export function localizedHref(path: string, locale: Locale = getLocale()): string {
+    return base + langPath(path, locale);
+}
+
+/** Public pathname ("/en/privacy") -> language-neutral path ("/privacy"). */
+export function neutralPath(pathname: string): string {
+    const path = pathname.slice(base.length) || "/";
+    if (path === "/en" || path === "/en/") return "/";
+    return path.startsWith("/en/") ? path.slice(3) : path;
+}
+
+/** Remembers an explicit language choice for the next visit. */
+export function rememberLocale(locale: Locale) {
+    if (browser) localStorage.setItem(STORAGE_KEY, locale);
+}
+
+export function storedLocale(): Locale | null {
+    if (!browser) return null;
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored === "en" || stored === "de" ? stored : null;
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
     import Logo from "$lib/components/Logo.svelte";
-    import { locale, setLocale } from "$lib/locale";
+    import { page } from "$app/state";
+    import { getLocale, localizedHref, neutralPath, rememberLocale } from "$lib/locale";
     import { getTopBarData } from "$lib/strapiClient.js";
     import type { Locale } from "$lib/types";
     import { fly } from "svelte/transition";
@@ -16,10 +17,11 @@
     const { navigationLinks, testerRegistrationButtonText, mobileMenueButtonCloseText, bugReportButtonText } =
         getTopBarData();
 
-    // The root layout re-mounts the page on locale change, so no reload needed.
-    function setLanguage(next: Locale) {
-        setLocale(next);
-    }
+    // Language toggle: a real link to the same page in the other language
+    // (crawlable); the choice is remembered for the next visit.
+    const locale = getLocale();
+    const otherLocale: Locale = locale === "de" ? "en" : "de";
+    const otherLocaleHref = $derived(localizedHref(neutralPath(page.url.pathname), otherLocale));
 
     // Mobile Menu Toggle
     function toggleMobileMenu() {
@@ -93,16 +95,19 @@
 
         <!-- Desktop Navigation (hidden on mobile) -->
         <div class="hidden md:flex items-center space-x-10">
-            <button
+            <a
+                href={otherLocaleHref}
+                hreflang={otherLocale}
+                on:click={() => rememberLocale(otherLocale)}
                 class="hover:text-[#4FCAA7] transition-all duration-300 {isMinimized
                     ? 'text-sm lg:text-base'
                     : 'text-base lg:text-lg'}"
                 style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);"
-                on:click={() => setLanguage($locale === "de" ? "en" : "de")}>
-                <span class={`${$locale === "de" ? "font-bold" : "font-light"}`}>DE</span>
+                >
+                <span class={`${locale === "de" ? "font-bold" : "font-light"}`}>DE</span>
                 <span class="font-light"> / </span>
-                <span class={`${$locale === "en" ? "font-bold" : "font-light"}`}>EN</span>
-            </button>
+                <span class={`${locale === "en" ? "font-bold" : "font-light"}`}>EN</span>
+            </a>
             <a
                 href="#bugreport"
                 class="transition-all duration-300 hover:text-[#4FCAA7] cursor-pointer {isMinimized
@@ -152,16 +157,19 @@
         <!-- Mobile Right Side (Sprachauswahl + Burger) -->
         <div class="flex md:hidden items-center space-x-4">
             <!-- Sprachauswahl -->
-            <button
+            <a
+                href={otherLocaleHref}
+                hreflang={otherLocale}
+                on:click={() => rememberLocale(otherLocale)}
                 class="transition-all duration-300"
                 style="font-size: {isMinimized
                     ? '14px'
                     : '16px'};transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);"
-                on:click={() => setLanguage($locale === "de" ? "en" : "de")}>
-                <span class={`${$locale === "de" ? "font-bold" : "font-light"}`}>DE</span>
+                >
+                <span class={`${locale === "de" ? "font-bold" : "font-light"}`}>DE</span>
                 <span class="font-light"> / </span>
-                <span class={`${$locale === "en" ? "font-bold" : "font-light"}`}>EN</span>
-            </button>
+                <span class={`${locale === "en" ? "font-bold" : "font-light"}`}>EN</span>
+            </a>
 
             <!-- Burger Menu -->
             <button
