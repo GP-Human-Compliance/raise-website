@@ -3,6 +3,8 @@
 import type { CalendarRangeProps, CalendarMonthProps, CalendarDateProps, CalendarMultiProps } from "cally";
 
 declare global {
+    const __BUILD_YEAR__: number;
+
     namespace App {
         // interface Error {}
         // interface Locals {}
